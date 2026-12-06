@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Card Counter</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div id="status" class="status">Starting…</div>
+    <div class="controls">
+      <label>I am
+        <select id="me"><option value="">(auto)</option></select>
+      </label>
+      <button id="load" type="button" title="Replay a log saved with tools/record-log.js">Load saved log…</button>
+      <button id="live" type="button" hidden>Back to live</button>
+      <button id="reset" type="button" title="Use this if a new game started and the counter still shows the old one">New game</button>
+      <input id="file" type="file" accept=".html,text/html" hidden>
+    </div>
+    <div id="replay" class="replay" hidden>
+      <input id="step" type="range" min="0" max="0" value="0">
+      <span id="stepLabel"></span>
+    </div>
+  </header>
+
+  <main>
+    <table id="hands">
+      <thead>
+        <tr>
+          <th class="name">Player</th>
+          <th class="res lumber" title="Lumber">Lum</th>
+          <th class="res brick" title="Brick">Bri</th>
+          <th class="res wool" title="Wool">Woo</th>
+          <th class="res grain" title="Grain">Gra</th>
+          <th class="res ore" title="Ore">Ore</th>
+          <th title="Total resource cards">Σ</th>
+          <th title="Unplayed development cards">Dev</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">A range like <b>1–2</b> means the exact count depends on a hidden steal; hover it for the odds.</p>
+    <details id="warningsBox" hidden>
+      <summary id="warningsTitle">Warnings</summary>
+      <ul id="warnings"></ul>
+    </details>
+  </main>
+
+  <script src="panel.js"></script>
+</body>
+</html>

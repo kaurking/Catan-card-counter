@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Card Counter for Colonist",
+  "version": "0.1.0",
+  "description": "Tracks which resource cards each player probably holds in a Colonist game, using only the public game log.",
+  "action": {
+    "default_title": "Open card counter"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://colonist.io/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": ["https://colonist.io/*"]
+}
